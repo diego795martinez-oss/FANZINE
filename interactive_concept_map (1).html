@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bipartisan Violence in Colombia - Conceptual Map</title>
+    <!-- Tailwind CSS for layout and design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for premium retro-academic feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Courier+Prime&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        header: ['Cinzel', 'serif'],
+                        serif: ['Fraunces', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Courier Prime', 'monospace'],
+                    },
+                    colors: {
+                        parchment: {
+                            DEFAULT: '#F5F1E6',
+                            dark: '#DFD8C4',
+                            light: '#FAF8F5',
+                            border: '#8C7B60',
+                        },
+                        history: { bg: '#FDFBF7', border: '#B85A38', light: '#FDF5F2', text: '#5C2510' },
+                        causes: { bg: '#FDF9F8', border: '#A82C2C', light: '#FDF0F0', text: '#5E1111' },
+                        events: { bg: '#FCF7F8', border: '#800E13', light: '#FDF0F1', text: '#4D0004' },
+                        actors: { bg: '#FAFAF9', border: '#4F4A45', light: '#F4F4F3', text: '#24211E' },
+                        consequences: { bg: '#FAF9F5', border: '#706B43', light: '#F6F5ED', text: '#3B381F' },
+                        english: { bg: '#F5F8FA', border: '#2B5C8F', light: '#EDF3F8', text: '#123254' },
+                        ethics: { bg: '#F5FA Norse', border: '#206343', light: '#EDF7F2', text: '#0A3B22' },
+                        product: { bg: '#FAF6FC', border: '#6E388F', light: '#F5EDFA', text: '#3E1054' },
+                        charcoal: '#2E2B2A',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Topographic contour vector pattern simulation */
+        .topo-bg {
+            background-color: #f7f4ec;
+            background-image: 
+                radial-gradient(circle at 100% 150%, transparent 24%, #eadecb 24%, #eadecb 28%, transparent 28%, transparent),
+                radial-gradient(circle at 0% 150%, transparent 24%, #eadecb 24%, #eadecb 28%, transparent 28%, transparent),
+                radial-gradient(circle at 50% 50%, transparent 10%, #eadecb 10%, #eadecb 13%, transparent 13%, transparent);
+            background-size: 80px 80px;
+        }
+
+        /* Interactive Map Canvas styles */
+        .viewport-container {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        
+        /* Smooth transitions for high-fidelity canvas feel */
+        .interactive-card {
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+        }
+        
+        .interactive-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 35px -10px rgba(74, 53, 30, 0.15);
+            z-index: 40 !important;
+        }
+
+        /* Filter opacity styles */
+        .node-dimmed {
+            opacity: 0.18 !important;
+            filter: grayscale(85%) blur(0.5px);
+            pointer-events: none;
+        }
+        .node-active {
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px -5px rgba(140, 123, 96, 0.25);
+            z-index: 35 !important;
+        }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F1E6;
+            border-left: 1px solid #DFD8C4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8C7B60;
+            border-radius: 5px;
+            border: 2px solid #F5F1E6;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6E5F47;
+        }
+
+        /* Standard Print Media Styles */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-layout {
+                display: block !important;
+                width: 100% !important;
+            }
+            #map-viewport {
+                height: auto !important;
+                overflow: visible !important;
+            }
+            #map-board {
+                transform: none !important;
+                position: relative !important;
+                width: 100% !important;
+                height: auto !important;
+            }
+            .interactive-card {
+                position: relative !important;
+                left: 0 !important;
+                top: 0 !important;
+                right: 0 !important;
+                transform: none !important;
+                margin-bottom: 2rem !important;
+                page-break-inside: avoid;
+                width: 100% !important;
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+            }
+            svg {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="topo-bg min-h-screen text-charcoal font-sans antialiased selection:bg-parchment-dark selection:text-charcoal flex flex-col justify-between">
+
+    <!-- Vintage-Inspired Academic Header Block -->
+    <header class="w-full px-6 py-4 md:py-5 border-b-2 border-double border-parchment-border bg-parchment/95 backdrop-blur-sm sticky top-0 z-50 no-print shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col gap-4">
+            
+            <!-- Metadata Line -->
+            <div class="w-full flex flex-col sm:flex-row justify-between items-center text-[10px] font-mono uppercase tracking-widest text-amber-900/75 border-b border-parchment-border/40 pb-2">
+                <span>9th-Grade Interdisciplinary Curriculum</span>
+                <span class="hidden md:inline">Social Studies • English Language Arts • Ethics & Peace • Visual Art</span>
+                <span class="flex items-center gap-1"><i class="fa-solid fa-feather"></i> Archival Map Guide</span>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h1 class="font-header text-center md:text-left text-xl md:text-2xl lg:text-3xl font-extrabold tracking-tight text-amber-950">
+                        Bipartisan Violence in Colombia
+                    </h1>
+                    <p class="font-serif italic text-center md:text-left text-xs md:text-sm text-gray-600 mt-0.5">
+                        Mapping the historical roots, periods of conflict, and interdisciplinary outcomes of 19th & 20th-century struggles
+                    </p>
+                </div>
+                
+                <!-- View Selector / Print Buttons -->
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleView('map')" id="btn-map-view" class="px-3.5 py-1.5 rounded text-xs bg-amber-950 text-white border border-amber-950 font-mono flex items-center gap-1.5 shadow-sm transition hover:bg-amber-900">
+                        <i class="fa-solid fa-circle-nodes"></i> Interactive Board
+                    </button>
+                    <button onclick="toggleView('outline')" id="btn-outline-view" class="px-3.5 py-1.5 rounded text-xs bg-white text-amber-950 border border-parchment-border/40 font-mono flex items-center gap-1.5 shadow-sm hover:bg-parchment-light transition">
+                        <i class="fa-solid fa-list-ol"></i> Outline Document
+                    </button>
+                    <button onclick="window.print()" class="px-3.5 py-1.5 rounded text-xs bg-white border border-parchment-border/40 font-mono text-gray-700 hover:bg-gray-100 flex items-center gap-1.5" title="Print Landscape Map">
+                        <i class="fa-solid fa-print"></i> Print
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subject-Area Filtering Controls -->
+            <div class="w-full flex flex-wrap items-center justify-between gap-3 bg-parchment-light/80 p-2.5 rounded-lg border border-parchment-border/35 text-xs">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-mono text-amber-900/80 uppercase tracking-wider mr-1.5 font-semibold text-[11px]"><i class="fa-solid fa-filter"></i> Focus Discipline:</span>
+                    <button onclick="filterDiscipline('all')" id="btn-all" class="px-2.5 py-1 rounded bg-amber-900 text-white font-medium transition duration-150 shadow-sm">
+                        Show All
+                    </button>
+                    <button onclick="filterDiscipline('history')" id="btn-history" class="px-2.5 py-1 rounded border border-history-border/30 bg-history-bg text-history-text hover:bg-history-light transition duration-150 font-medium">
+                        <i class="fa-solid fa-landmark mr-1"></i> History & Social Studies
+                    </button>
+                    <button onclick="filterDiscipline('english')" id="btn-english" class="px-2.5 py-1 rounded border border-english-border/30 bg-english-bg text-english-text hover:bg-english-light transition duration-150 font-medium font-serif">
+                        <i class="fa-solid fa-feather-pointed mr-1"></i> English Production
+                    </button>
+                    <button onclick="filterDiscipline('ethics')" id="btn-ethics" class="px-2.5 py-1 rounded border border-ethics-border/30 bg-ethics-bg text-ethics-text hover:bg-ethics-light transition duration-150 font-medium">
+                        <i class="fa-solid fa-hands-holding-child mr-1"></i> Ethics & Peace
+                    </button>
+                    <button onclick="filterDiscipline('art')" id="btn-art" class="px-2.5 py-1 rounded border border-product-border/30 bg-product-bg text-product-text hover:bg-product-light transition duration-150 font-medium">
+                        <i class="fa-solid fa-palette mr-1"></i> Art (Final Product)
+                    </button>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-2 text-[11px] text-amber-900/70 italic">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Drag workspace or use control pad in bottom-right to pan & zoom.</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVE CANVAS VIEWPORT -->
+    <main class="flex-grow w-full relative overflow-hidden bg-[#faf8f4] no-print">
+        
+        <!-- VISUAL MAP ENGINE PANEL -->
+        <div id="map-view-container" class="w-full relative h-[720px] transition-all duration-300">
+            
+            <!-- Navigation Guide Overlay (Top Left inside canvas) -->
+            <div class="absolute left-4 top-4 bg-white/95 border border-parchment-border/40 p-2.5 rounded shadow-sm z-30 pointer-events-none max-w-xs font-mono text-[10px] text-gray-500">
+                <div class="font-bold text-amber-950 uppercase tracking-wider mb-1"><i class="fa-solid fa-compass"></i> Workspace Navigator</div>
+                <div class="space-y-0.5">
+                    <p>• Drag mouse/trackpad to scroll.</p>
+                    <p>• Avoids overlapping from original <span class="underline">image_1d8605.jpg</span>.</p>
+                    <p>• Zoom using control dials.</p>
+                </div>
+            </div>
+
+            <!-- VIEWPORT CONTAINING DRAGGABLE AND ZOOMABLE BOARD -->
+            <div id="map-viewport" class="w-full h-full overflow-hidden cursor-grab active:cursor-grabbing relative select-none">
+                
+                <!-- INNER SCROLLABLE COMPASS BOARD -->
+                <div id="map-board" class="absolute origin-top-left w-[1750px] h-[1150px]" style="top: 0px; left: 0px; transform: scale(0.95);">
+                    
+                    <!-- SVG CONNECTION PATHS (Behind cards) -->
+                    <svg id="connections-svg" class="absolute inset-0 pointer-events-none w-full h-full" style="z-index: 5;"></svg>
+
+                    <!-- CENTRAL HUB: THE CORE TOPIC -->
+                    <div id="card-center" data-discipline="all" class="absolute left-[725px] top-[475px] w-[300px] h-[200px] bg-[#fbf9f4] border-[5px] border-double border-amber-900 rounded-lg p-5 shadow-xl z-20 text-center flex flex-col justify-between" style="box-shadow: 0 10px 40px -10px rgba(74,53,30,0.3)">
+                        <div class="bg-amber-900 text-white rounded-full px-4 py-0.5 text-[9px] uppercase tracking-widest font-mono font-bold mx-auto -mt-8 shadow-sm">
+                            Central Narrative
+                        </div>
+                        <div class="mt-2">
+                            <h2 class="font-header text-amber-950 text-base md:text-lg font-black leading-tight">Bipartisan Violence in Colombia</h2>
+                            <div class="my-1.5 h-[1px] bg-amber-900/30"></div>
+                            <p class="text-[10.5px] text-gray-700 italic font-serif">A 9th-grade structural mapping of geopolitical friction, institutional fracturing, cultural memory, and routes of reconciliation.</p>
+                        </div>
+                        <div class="flex justify-center gap-1.5 text-[9px] font-mono text-amber-800">
+                            <span class="px-2 py-0.5 bg-amber-50 rounded border border-amber-900/10">19th & 20th Cent.</span>
+                            <span class="px-2 py-0.5 bg-amber-50 rounded border border-amber-900/10">Project Hub</span>
+                        </div>
+                    </div>
+
+                    <!-- BRANCH 1: HISTORICAL CONTEXT (Top-Left) -->
+                    <div id="card-context" data-discipline="history" class="interactive-card absolute left-[100px] top-[50px] w-[330px] bg-history-bg border-t-4 border-history-border rounded shadow-md p-4 z-10 border border-amber-900/10">
+                        <div class="flex items-center gap-2 mb-2.5 pb-1 border-b border-history-border/15">
+                            <span class="p-1.5 bg-history-light rounded text-history-border"><i class="fa-solid fa-landmark"></i></span>
+                            <h3 class="font-header text-xs font-bold tracking-wide text-history-text uppercase">Historical Context</h3>
+                        </div>
+                        <ul class="text-[11.5px] space-y-2.5 text-gray-700">
+                            <li class="leading-relaxed">
+                                <strong class="text-history-text block font-sans font-bold"><i class="fa-regular fa-clock mr-1"></i> 19th-Century Foundations:</strong>
+                                <span class="font-serif">Emergent republic defined by constitutional fragmentation, federalist debates, and recurring regional uprisings.</span>
+                            </li>
+                            <li class="leading-relaxed">
+                                <strong class="text-history-text block font-sans font-bold"><i class="fa-regular fa-calendar-days mr-1"></i> 20th-Century Escalations:</strong>
+                                <span class="font-serif">Rapid industrial development contrasted with deep bipartisan institutional alignment and urbanizing populations.</span>
+                            </li>
+                            <li class="leading-relaxed">
+                                <strong class="text-history-text block font-sans font-bold"><i class="fa-solid fa-diagram-nested mr-1"></i> Liberal & Conservative Dynamics:</strong>
+                                <span class="font-serif">Deep divisions where political identities governed state-level patronage, civil society, and daily habits.</span>
+                            </li>
+                            <li class="leading-relaxed">
+                                <strong class="text-history-text block font-sans font-bold"><i class="fa-solid fa-arrows-split-up-and-left mr-1"></i> Social & Regional Cleavages:</strong>
+                                <span class="font-serif">Geographic segregation that isolated provinces, multiplying regional defense forces.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- BRANCH 2: ROOT CAUSES (Mid-Left) -->
+                    <div id="card-causes" data-discipline="history" class="interactive-card absolute left-[80px] top-[410px] w-[330px] bg-causes-bg border-t-4 border-causes-border rounded shadow-md p-4 z-10 border border-amber-900/10">
+                        <div class="flex items-center gap-2 mb-2.5 pb-1 border-b border-causes-border/15">
+                            <span class="p-1.5 bg-causes-light rounded text-causes-border"><i class="fa-solid fa-bolt-lightning"></i></span>
+                            <h3 class="font-header text-xs font-bold tracking-wide text-causes-text uppercase">Root Causes</h3>
+                        </div>
+                        <ul class="text-[11.5px] space-y-2 text-gray-700">
+                            <li>
+                                <strong class="text-causes-text"><i class="fa-solid fa-circle-minus mr-1"></i> Political Exclusion:</strong>
+                                <span class="font-serif block pl-4">Monopolistic governance styles shut out opposition parties from legitimate state administration.</span>
+                            </li>
+                            <li>
+                                <strong class="text-causes-text"><i class="fa-solid fa-ranking-star mr-1"></i> Struggles for Power:</strong>
+                                <span class="font-serif block pl-4">Relentless campaigns to control local custom-houses, municipal magistracies, and federal budgets.</span>
+                            </li>
+                            <li>
+                                <strong class="text-causes-text"><i class="fa-solid fa-book-bible mr-1"></i> Ideological Conflict:</strong>
+                                <span class="font-serif block pl-4">Clashes over church jurisdiction, secular academic plans, and state consolidation.</span>
+                            </li>
+                            <li>
+                                <strong class="text-causes-text"><i class="fa-solid fa-scale-unbalanced mr-1"></i> Social Inequality:</strong>
+                                <span class="font-serif block pl-4">Gaps between smallholders and land-baron conglomerates, worsening localized grievances.</span>
+                            </li>
+                            <li>
+                                <strong class="text-causes-text"><i class="fa-solid fa-map-pin mr-1"></i> Land Disputes & Weak State:</strong>
+                                <span class="font-serif block pl-4">Absence of land titles coupled with sparse police presence along frontiers.</span>
+                            </li>
+                            <li>
+                                <strong class="text-causes-text"><i class="fa-solid fa-users-slash mr-1"></i> Political Intolerance:</strong>
+                                <span class="font-serif block pl-4">Partisan allegiances passed down as family obligations, portraying the opposition as civic enemies.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- BRANCH 3: ACTORS AND PERSPECTIVES (Bottom-Left) -->
+                    <div id="card-actors" data-discipline="history" class="interactive-card absolute left-[100px] top-[790px] w-[330px] bg-actors-bg border-t-4 border-actors-border rounded shadow-md p-4 z-10 border border-amber-900/10">
+                        <div class="flex items-center gap-2 mb-2.5 pb-1 border-b border-actors-border/15">
+                            <span class="p-1.5 bg-actors-light rounded text-actors-border"><i class="fa-solid fa-user-group"></i></span>
+                            <h3 class="font-header text-xs font-bold tracking-wide text-actors-text uppercase">Actors & Perspectives</h3>
+                        </div>
+                        <ul class="text-[11.5px] space-y-2.5 text-gray-700">
+                            <li class="leading-relaxed">
+                                <strong class="text-actors-text block"><i class="fa-solid fa-crown mr-1"></i> Political Leaders & Partisans:</strong>
+                                <span class="font-serif">Urban elites leveraging print publications and historical narratives to direct agrarian movements.</span>
+                            </li>
+                            <li class="leading-relaxed">
+                                <strong class="text-actors-text block"><i class="fa-solid fa-wheat-awn mr-1"></i> Peasants & Rural Communities:</strong>
+                                <span class="font-serif">The front lines of conflicts, often targeted by localized civilian police operations.</span>
+                            </li>
+                            <li class="leading-relaxed">
+                                <strong class="text-actors-text block"><i class="fa-solid fa-person-shelter mr-1"></i> Women, Families, & Displaced:</strong>
+                                <span class="font-serif">Guiding households through displacement and building survival networks in growing city suburbs.</span>
+                            </li>
+                            <li class="leading-relaxed">
+                                <strong class="text-actors-text block"><i class="fa-solid fa-building-columns mr-1"></i> State Institutions:</strong>
+                                <span class="font-serif">Often operating on partisan lines rather than serving as neutral arbiters of security.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- BRANCH 4: CONSEQUENCES (Top-Center) -->
+                    <div id="card-consequences" data-discipline="history" class="interactive-card absolute left-[710px] top-[40px] w-[330px] bg-consequences-bg border-t-4 border-consequences-border rounded shadow-md p-4 z-10 border border-amber-900/10">
+                        <div class="flex items-center gap-2 mb-2 pb-1 border-b border-consequences-border/15">
+                            <span class="p-1.5 bg-consequences-light rounded text-consequences-border"><i class="fa-solid fa-circle-exclamation"></i></span>
+                            <h3 class="font-header text-xs font-bold tracking-wide text-consequences-text uppercase">Consequences</h3>
+                        </div>
+                        <ul class="text-[11px] grid grid-cols-1 gap-2 text-gray-700">
+                            <li class="pb-1 border-b border-gray-100">
+                                <strong><i class="fa-solid fa-skull-crossbones mr-1 text-red-800"></i> Death & Victimization:</strong>
+                                <span class="font-serif block text-[10.5px]">Massive casualties during rural periods, resulting in shared trauma across generations.</span>
+                            </li>
+                            <li class="pb-1 border-b border-gray-100">
+                                <strong><i class="fa-solid fa-truck-ramp-box mr-1 text-amber-800"></i> Forced Displacement:</strong>
+                                <span class="font-serif block text-[10.5px]">Reshaped Colombia’s demographics, driving migrations from agricultural centers to urban areas.</span>
+                            </li>
+                            <li class="pb-1 border-b border-gray-100">
+                                <strong><i class="fa-solid fa-house-crack mr-1 text-stone-700"></i> Social Fragmentation & Mistrust:</strong>
+                                <span class="font-serif block text-[10.5px]">Weakened civic networks, fostering suspicion toward public initiatives.</span>
+                            </li>
+                            <li>
+                                <strong><i class="fa-solid fa-route mr-1 text-amber-950"></i> Rural Conflict & Economic Impacts:</strong>
+                                <span class="font-serif block text-[10.5px]">Disrupted agricultural supply lines, driving capital flight and creating a legacy of civic insecurity.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- BRANCH 5: KEY EVENTS AND PERIODS (Top-Right) -->
+                    <div id="card-events" data-discipline="history" class="interactive-card absolute right-[100px] top-[50px] w-[330px] bg-events-bg border-t-4 border-events-border rounded shadow-md p-4 z-10 border border-amber-900/10">
+                        <div class="flex items-center gap-2 mb-2 pb-1 border-b border-events-border/15">
+                            <span class="p-1.5 bg-events-light rounded text-events-border"><i class="fa-solid fa-timeline"></i></span>
+                            <h3 class="font-header text-xs font-bold tracking-wide text-events-text uppercase">Key Events & Periods</h3>
+                        </div>
+                        <div class="space-y-2 text-[11px] text-gray-700">
+                            <div class="p-1.5 bg-white/70 rounded border border-red-920/10">
+                                <strong class="text-events-border font-mono block"><i class="fa-solid fa-flag mr-1"></i> 19th-Century Civil Wars:</strong>
+                                <p class="font-serif text-[10px] text-gray-600">A series of localized uprisings culminating in the War of a Thousand Days (1899–1902), which severely depleted resources.</p>
+                            </div>
+                            <div class="p-1.5 bg-white/70 rounded border border-red-920/10">
+                                <strong class="text-events-border font-mono block"><i class="fa-solid fa-calendar-day mr-1"></i> Assassination of Gaitán (1948):</strong>
+                                <p class="font-serif text-[10px] text-gray-600">The murder of reformer Jorge Eliécer Gaitán in downtown Bogotá, triggering "El Bogotazo."</p>
+                            </div>
+                            <div class="p-1.5 bg-white/70 rounded border border-red-920/10">
+                                <strong class="text-events-border font-mono block"><i class="fa-solid fa-burst mr-1"></i> La Violencia Era (1948–1958):</strong>
+                                <p class="font-serif text-[10px] text-gray-600">Intense sectarian violence in rural valleys, claiming over 200,000 lives.</p>
+                            </div>
+                            <div class="p-1.5 bg-white/70 rounded border border-red-920/10">
+                                <strong class="text-events-border font-mono block"><i class="fa-solid fa-handshake mr-1"></i> The National Front (1958–1974):</strong>
+                                <p class="font-serif text-[10px] text-gray-600">A power-sharing agreement that pacified the two main parties but restricted broader political representation.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BRANCH 6: ENGLISH-LANGUAGE PRODUCTION (Mid-Right) -->
+                    <div id="card-english" data-discipline="english" class="interactive-card absolute right-[80px] top-[410px] w-[330px] bg-english-bg border-t-4 border-english-border rounded shadow-md p-4 z-10 border border-amber-900/10">
+                        <div class="flex items-center gap-2 mb-2.5 pb-1 border-b border-english-border/15 font-serif">
+                            <span class="p-1.5 bg-english-light rounded text-english-border"><i class="fa-solid fa-pen-fancy"></i></span>
+                            <h3 class="font-header text-xs font-bold tracking-wide text-english-text uppercase font-sans">English Production</h3>
+                        </div>
+                        <div class="text-[11.5px] space-y-2 text-gray-700">
+                            <div>
+                                <strong class="text-english-text"><i class="fa-solid fa-scroll mr-1"></i> Target Academic Genres:</strong>
+                                <p class="font-serif italic text-[10.5px] text-gray-600 pl-4">Historical articles, biographical profiles, documented timelines, captions, and archival-style headlines.</p>
+                            </div>
+                            <div class="bg-white p-2 rounded border border-english-border/15 space-y-1">
+                                <strong class="text-english-text text-[10.5px] font-mono block uppercase border-b border-gray-100 pb-0.5"><i class="fa-solid fa-language mr-1"></i> Grammar & Language Focus:</strong>
+                                <ul class="list-disc pl-4 text-[10px] space-y-1 text-gray-600">
+                                    <li><strong>Past Tenses:</strong> Detailing chronological processes accurately.</li>
+                                    <li><strong>Passive Voice:</strong> Outlining historic events when actors are generalized (e.g., <em>"A pact was signed..."</em>).</li>
+                                    <li><strong>Connectors:</strong> Using <em>consequently, as a result of, triggered by</em> to establish cause and effect.</li>
+                                    <li><strong>Archival Terms:</strong> <em>hegemony, factionalism, polarization, amnesty</em>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BRANCH 7: ETHICAL REFLECTION (Bottom-Right) -->
+                    <div id="card-ethics" data-discipline="ethics" class="interactive-card absolute right-[100px] top-[790px] w-[330px] bg-ethics-bg border-t-4 border-ethics-border rounded shadow-md p-4 z-10 border border-amber-900/10">
+                        <div class="flex items-center gap-2 mb-2.5 pb-1 border-b border-ethics-border/15">
+                            <span class="p-1.5 bg-ethics-light rounded text-ethics-border"><i class="fa-solid fa-hand-holding-hand"></i></span>
+                            <h3 class="font-header text-xs font-bold tracking-wide text-ethics-text uppercase">Ethical Reflection</h3>
+                        </div>
+                        <ul class="text-[11.5px] space-y-2 text-gray-700">
+                            <li>
+                                <strong class="text-ethics-text block"><i class="fa-solid fa-heart mr-1"></i> Human Dignity & Empathy:</strong>
+                                <span class="font-serif text-[10.5px] block pl-4 text-gray-600">Recognizing the experiences of victims across historical divides.</span>
+                            </li>
+                            <li>
+                                <strong class="text-ethics-text block"><i class="fa-solid fa-quote-left mr-1"></i> Responsibility & Dialogue:</strong>
+                                <span class="font-serif text-[10.5px] block pl-4 text-gray-600">Encouraging open, democratic discussion in place of sectarian exclusion.</span>
+                            </li>
+                            <li>
+                                <strong class="text-ethics-text block"><i class="fa-solid fa-scale-balanced mr-1"></i> Tolerance & Coexistence:</strong>
+                                <span class="font-serif text-[10.5px] block pl-4 text-gray-600">Promoting nonviolent conflict resolution within local communities.</span>
+                            </li>
+                            <li>
+                                <strong class="text-ethics-text block"><i class="fa-solid fa-monument mr-1"></i> Historical Memory:</strong>
+                                <span class="font-serif text-[10.5px] block pl-4 text-gray-600">Studying community experiences to support guarantees of non-repetition.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- BRANCH 8: FINAL PRODUCT (Bottom-Center) -->
+                    <div id="card-product" data-discipline="art" class="interactive-card absolute left-[710px] top-[800px] w-[330px] bg-product-bg border-t-4 border-product-border rounded shadow-md p-4 z-10 border border-amber-900/10">
+                        <div class="flex items-center justify-between mb-2 pb-1 border-b border-product-border/15">
+                            <div class="flex items-center gap-2">
+                                <span class="p-1.5 bg-product-light rounded text-product-border"><i class="fa-solid fa-book-open"></i></span>
+                                <h3 class="font-header text-xs font-bold tracking-wide text-product-text uppercase">Final Product</h3>
+                            </div>
+                            <span class="text-[9px] font-mono bg-product-border text-white px-2 py-0.5 rounded shadow-sm">Deliverable</span>
+                        </div>
+                        <ul class="text-[11px] space-y-1.5 text-gray-700">
+                            <li class="flex items-start gap-1.5">
+                                <span class="text-product-border mt-0.5"><i class="fa-regular fa-square-check"></i></span>
+                                <div><strong>Historical Fanzine:</strong> A research-based visual booklet with hand-drawn elements or archival styling.</div>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <span class="text-product-border mt-0.5"><i class="fa-regular fa-square-check"></i></span>
+                                <div><strong>Original Design:</strong> Curating maps, timelines, and layouts with a consistent thematic approach.</div>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <span class="text-product-border mt-0.5"><i class="fa-regular fa-square-check"></i></span>
+                                <div><strong>Collaborative Team Work:</strong> Sharing research, writing, and editorial tasks.</div>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <span class="text-product-border mt-0.5"><i class="fa-regular fa-square-check"></i></span>
+                                <div><strong>Oral Presentation:</strong> Delivering research findings alongside a shared group reflection on peace building.</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- FLOATING WORKSPACE CONTROLS (Bottom Right inside canvas) -->
+            <div class="absolute right-4 bottom-4 bg-white/95 border-2 border-double border-parchment-border/70 p-2 rounded-lg shadow-md z-40 flex flex-col items-center gap-2">
+                <span class="font-mono text-[9px] text-amber-900 font-bold border-b border-gray-100 pb-1 w-full text-center">COMPASS DIAL</span>
+                <div class="grid grid-cols-3 gap-1 w-24">
+                    <div></div>
+                    <button onclick="panBoard(0, 100)" class="w-7 h-7 bg-parchment hover:bg-parchment-dark text-amber-950 rounded flex items-center justify-center border border-parchment-border/40 text-xs shadow-sm"><i class="fa-solid fa-chevron-up"></i></button>
+                    <div></div>
+                    <button onclick="panBoard(100, 0)" class="w-7 h-7 bg-parchment hover:bg-parchment-dark text-amber-950 rounded flex items-center justify-center border border-parchment-border/40 text-xs shadow-sm"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button onclick="resetBoard()" class="w-7 h-7 bg-amber-950 hover:bg-amber-900 text-white rounded flex items-center justify-center text-xs shadow-sm" title="Recenter"><i class="fa-solid fa-crosshairs"></i></button>
+                    <button onclick="panBoard(-100, 0)" class="w-7 h-7 bg-parchment hover:bg-parchment-dark text-amber-950 rounded flex items-center justify-center border border-parchment-border/40 text-xs shadow-sm"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div></div>
+                    <button onclick="panBoard(0, -100)" class="w-7 h-7 bg-parchment hover:bg-parchment-dark text-amber-950 rounded flex items-center justify-center border border-parchment-border/40 text-xs shadow-sm"><i class="fa-solid fa-chevron-down"></i></button>
+                    <div></div>
+                </div>
+                <div class="flex gap-1 border-t border-gray-100 pt-1.5 w-full justify-center">
+                    <button onclick="zoomBoard(0.1)" class="w-7 h-7 bg-parchment hover:bg-parchment-dark text-amber-950 rounded flex items-center justify-center border border-parchment-border/40 text-xs shadow-sm" title="Zoom In"><i class="fa-solid fa-plus"></i></button>
+                    <button onclick="zoomBoard(-0.1)" class="w-7 h-7 bg-parchment hover:bg-parchment-dark text-amber-950 rounded flex items-center justify-center border border-parchment-border/40 text-xs shadow-sm" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
+                    <button onclick="fitBoard()" class="px-2 h-7 bg-parchment hover:bg-parchment-dark text-amber-950 rounded flex items-center justify-center border border-parchment-border/40 text-[10px] font-mono shadow-sm" title="Fit to Screen">FIT</button>
+                </div>
+                <span id="zoom-indicator" class="font-mono text-[9px] text-gray-500">Scale: 95%</span>
+            </div>
+
+        </div>
+
+        <!-- OUTLINE VIEW (OPTIMIZED FOR PRINT AND TRADITIONAL READING) -->
+        <div id="outline-view-container" class="hidden max-w-4xl mx-auto my-8 bg-parchment-light border border-parchment-border/40 p-6 md:p-10 rounded-lg shadow-md font-mono text-sm leading-relaxed transition-all duration-300">
+            <div class="text-center border-b-2 border-dashed border-parchment-border pb-6 mb-6">
+                <span class="text-xs text-amber-900/85 uppercase">Archival Project Blueprint Study Dossier</span>
+                <h2 class="text-xl font-bold mt-2">BIPARTISAN VIOLENCE IN COLOMBIA (19TH & 20TH CENTURIES)</h2>
+                <p class="text-xs text-gray-600 mt-1 italic">Ninth-Grade Interdisciplinary Integrated Framework Outline</p>
+            </div>
+
+            <!-- Outline Node 1 -->
+            <div class="mb-6 pb-4 border-b border-parchment-border/20">
+                <h3 class="font-bold text-history-border uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-landmark"></i> I. Historical Context</h3>
+                <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-800">
+                    <li><strong>19th Century:</strong> Period defined by constitutional consolidation and localized military uprisings.</li>
+                    <li><strong>20th Century:</strong> Modern economic shifts paired with persistent political polarization.</li>
+                    <li><strong>Liberal & Conservative Parties:</strong> Deep political alignment that structured civic life and societal interactions.</li>
+                    <li><strong>Social & Regional Differences:</strong> Geographic separation isolating provinces, contributing to distinct regional alignments.</li>
+                </ul>
+            </div>
+
+            <!-- Outline Node 2 -->
+            <div class="mb-6 pb-4 border-b border-parchment-border/20">
+                <h3 class="font-bold text-causes-border uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-bolt-lightning"></i> II. Root Causes</h3>
+                <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-800">
+                    <li><strong>Political Exclusion:</strong> Monopolistic governance styles that shut out opposing political forces.</li>
+                    <li><strong>Struggles for Power:</strong> Contestation over local custom-houses, civic appointments, and municipal control.</li>
+                    <li><strong>Ideological Conflict:</strong> Secular educational initiatives versus traditional institutional roles.</li>
+                    <li><strong>Social Inequality & Land Disputes:</strong> Unresolved property boundaries, giving rise to localized agrarian grievances.</li>
+                    <li><strong>Weak State Presence:</strong> Sparse civil authority along remote boundaries, creating security vacuums.</li>
+                    <li><strong>Political Intolerance:</strong> Intergenerational partisan loyalties that shaped community dynamics.</li>
+                </ul>
+            </div>
+
+            <!-- Outline Node 3 -->
+            <div class="mb-6 pb-4 border-b border-parchment-border/20">
+                <h3 class="font-bold text-events-border uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-timeline"></i> III. Key Events and Periods</h3>
+                <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-800">
+                    <li><strong>19th-Century Civil Wars:</strong> Periodic armed struggles over constitutional models, culminating in the War of a Thousand Days (1899–1902).</li>
+                    <li><strong>Assassination of Jorge Eliécer Gaitán (April 9, 1948):</strong> The murder of the popular reformer in downtown Bogotá, triggering "El Bogotazo."</li>
+                    <li><strong>La Violencia (1948–1958):</strong> Intense bipartisan conflict in rural regions, resulting in high casualties and displacement.</li>
+                    <li><strong>National Front (1958–1974):</strong> A power-sharing agreement that stabilized the two primary parties but restricted broader political representation.</li>
+                </ul>
+            </div>
+
+            <!-- Outline Node 4 -->
+            <div class="mb-6 pb-4 border-b border-parchment-border/20">
+                <h3 class="font-bold text-actors-border uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-user-group"></i> IV. Actors and Perspectives</h3>
+                <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-800">
+                    <li><strong>Political Leaders:</strong> Elites using the press and historical narratives to guide regional organizations.</li>
+                    <li><strong>Peasants & Rural Communities:</strong> The primary communities affected by rural armed conflicts.</li>
+                    <li><strong>Women & Families:</strong> Guiding households through displacement and building survival networks in urban margins.</li>
+                    <li><strong>Victims & Displaced Populations:</strong> Creating informal neighborhoods in expanding metropolitan peripheries.</li>
+                    <li><strong>State Institutions:</strong> Public security forces that sometimes operated on partisan alignments.</li>
+                </ul>
+            </div>
+
+            <!-- Outline Node 5 -->
+            <div class="mb-6 pb-4 border-b border-parchment-border/20">
+                <h3 class="font-bold text-consequences-border uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-circle-exclamation"></i> V. Consequences</h3>
+                <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-800">
+                    <li><strong>Death & Victimization:</strong> Significant loss of life and shared trauma across generations.</li>
+                    <li><strong>Forced Displacement:</strong> Repatterning Colombia’s demographics from agrarian to urban.</li>
+                    <li><strong>Social Fragmentation:</strong> Weakened civic networks and diminished confidence in public programs.</li>
+                    <li><strong>Rural Conflict & Economic Impacts:</strong> Disrupted agricultural supply lines, driving capital flight and creating a legacy of civic insecurity.</li>
+                </ul>
+            </div>
+
+            <!-- Outline Node 6 -->
+            <div class="mb-6 pb-4 border-b border-parchment-border/20">
+                <h3 class="font-bold text-english-border uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-pen-fancy"></i> VI. English-Language Production</h3>
+                <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-800">
+                    <li><strong>Academic Output Genres:</strong> Historical articles, biographical profiles, documented timelines, captions, and archival-style headlines.</li>
+                    <li><strong>Grammar & Vocabulary Focus:</strong>
+                        <ul class="list-circle pl-5 mt-1 space-y-1 text-gray-700">
+                            <li><em>Past Tenses:</em> Detailing chronological processes accurately.</li>
+                            <li><em>Passive Voice:</em> Outlining historic events when actors are generalized (e.g., <em>"Land was expropriated..."</em>).</li>
+                            <li><em>Cause-and-Effect Connectors:</em> Employing transitional phrasing (e.g., <em>"Consequently," "Led directly to," "Due to"</em>).</li>
+                            <li><em>Historical Vocabulary:</em> <em>hegemony, polarization, factionalism, agrarian, amnesty</em>.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Outline Node 7 -->
+            <div class="mb-6 pb-4 border-b border-parchment-border/20">
+                <h3 class="font-bold text-ethics-border uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-hand-holding-hand"></i> VII. Ethical Reflection</h3>
+                <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-800">
+                    <li><strong>Human Dignity & Empathy:</strong> Developing sensitivity toward suffering across political lines.</li>
+                    <li><strong>Responsibility & Dialogue:</strong> Promoting constructive civic discussion in place of sectarian exclusion.</li>
+                    <li><strong>Tolerance & Democratic Values:</strong> Supporting peaceful dispute resolution within local communities.</li>
+                    <li><strong>Historical Memory:</strong> Conserving community testimonies to help support guarantees of non-repetition.</li>
+                </ul>
+            </div>
+
+            <!-- Outline Node 8 -->
+            <div class="mb-6">
+                <h3 class="font-bold text-product-border uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-book-open"></i> VIII. Final Product Specifications</h3>
+                <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-800">
+                    <li><strong>Historical Fanzine:</strong> A research-based visual booklet with hand-drawn elements or archival styling.</li>
+                    <li><strong>Original Visual Design:</strong> Custom maps, timelines, and layouts with a consistent thematic approach.</li>
+                    <li><strong>Collaborative Group Work:</strong> Shared responsibilities in writing, research, and presentation preparation.</li>
+                    <li><strong>Oral Presentation & Peace Reflection:</strong> Presenting historical arguments, linguistic expressions, and a shared group reflection on peace building.</li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER/CREDITS -->
+    <footer class="w-full bg-parchment/95 border-t border-parchment-border/40 py-3 px-6 no-print text-center text-[10px] text-amber-900/80 font-mono">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <span>Interdisciplinary Academic Project Guide • Colombia</span>
+            <div class="flex gap-4">
+                <span><i class="fa-solid fa-up-down-left-right"></i> Panning Enabled Workspace</span>
+                <span><i class="fa-solid fa-code"></i> SVG Dynamic Vector Core v1.5</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- COMPASS ENGINE & INTERACTION LOGIC -->
+    <script>
+        // Board position state values
+        let scale = 0.95;
+        let panX = 40;
+        let panY = 20;
+        let isDragging = false;
+        let startX, startY;
+
+        const viewport = document.getElementById('map-viewport');
+        const board = document.getElementById('map-board');
+
+        // Dynamic Connection Configs (Ensuring no weird intersections)
+        const connections = [
+            // Central Hub to outer branch cards
+            { from: 'card-center', to: 'card-context', label: 'situated in', color: '#B85A38' },
+            { from: 'card-center', to: 'card-causes', label: 'fueled by', color: '#A82C2C' },
+            { from: 'card-center', to: 'card-actors', label: 'experienced by', color: '#4F4A45' },
+            { from: 'card-center', to: 'card-consequences', label: 'resulting in', color: '#706B43' },
+            { from: 'card-center', to: 'card-events', label: 'manifested in', color: '#800E13' },
+            { from: 'card-center', to: 'card-english', label: 'analyzed via', color: '#2B5C8F' },
+            { from: 'card-center', to: 'card-ethics', label: 'evaluated with', color: '#206343' },
+            { from: 'card-center', to: 'card-product', label: 'synthesized in', color: '#6E388F' },
+
+            // Interdisciplinary bridge links (Dashed lines showing inter-branch relationships)
+            { from: 'card-causes', to: 'card-events', label: 'escalated into', color: '#800E13', type: 'dashed' },
+            { from: 'card-events', to: 'card-consequences', label: 'led directly to', color: '#706B43', type: 'dashed' },
+            { from: 'card-consequences', to: 'card-ethics', label: 'demands', color: '#206343', type: 'dashed' },
+            { from: 'card-english', to: 'card-product', label: 'articulates', color: '#6E388F', type: 'dashed' }
+        ];
+
+        // Render updated Board Position (Scale & Translation matrix)
+        function updateBoardTransform() {
+            board.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+            document.getElementById('zoom-indicator').textContent = `Scale: ${Math.round(scale * 100)}%`;
+            drawConnections();
+        }
+
+        // Zoom action handler
+        function zoomBoard(delta) {
+            scale = Math.max(0.4, Math.min(1.5, scale + delta));
+            updateBoardTransform();
+        }
+
+        // Manual Navigation Button actions
+        function panBoard(dx, dy) {
+            panX += dx;
+            panY += dy;
+            updateBoardTransform();
+        }
+
+        // Reset Board scale and coordinates
+        function resetBoard() {
+            scale = 0.95;
+            panX = 40;
+            panY = 20;
+            updateBoardTransform();
+        }
+
+        // Adjust Canvas to fit inside container window bounds
+        function fitBoard() {
+            const viewportWidth = viewport.clientWidth;
+            const viewportHeight = viewport.clientHeight;
+            const boardWidth = 1750;
+            const boardHeight = 1150;
+
+            const scaleX = viewportWidth / boardWidth;
+            const scaleY = viewportHeight / boardHeight;
+            scale = Math.max(0.4, Math.min(scaleX, scaleY) * 0.9);
+            
+            panX = (viewportWidth - (boardWidth * scale)) / 2;
+            panY = (viewportHeight - (boardHeight * scale)) / 2;
+            
+            updateBoardTransform();
+        }
+
+        // Drag-To-Pan Action Handlers
+        viewport.addEventListener('mousedown', (e) => {
+            // Only initiate drag if the cursor is clicking directly on the viewport or board element
+            if (e.target === viewport || e.target === board || e.target.id === 'connections-svg') {
+                isDragging = true;
+                viewport.classList.replace('cursor-grab', 'cursor-grabbing');
+                startX = e.clientX - panX;
+                startY = e.clientY - panY;
+            }
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            panX = e.clientX - startX;
+            panY = e.clientY - startY;
+            updateBoardTransform();
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (isDragging) {
+                isDragging = false;
+                viewport.classList.replace('cursor-grabbing', 'cursor-grab');
+            }
+        });
+
+        // Touch gestures support (Mobile & Tablet)
+        viewport.addEventListener('touchstart', (e) => {
+            if (e.target === viewport || e.target === board || e.target.id === 'connections-svg') {
+                isDragging = true;
+                startX = e.touches[0].clientX - panX;
+                startY = e.touches[0].clientY - panY;
+            }
+        }, { passive: true });
+
+        viewport.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            panX = e.touches[0].clientX - startX;
+            panY = e.touches[0].clientY - startY;
+            updateBoardTransform();
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+
+        // Formulate connection lines using precise SVG coordinate generation
+        function drawConnections() {
+            const svg = document.getElementById('connections-svg');
+            if (!svg) return;
+            
+            svg.innerHTML = '';
+
+            // Setup vector arrow endpoints
+            const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+            const marker = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+            marker.setAttribute('id', 'arrow');
+            marker.setAttribute('viewBox', '0 0 10 10');
+            marker.setAttribute('refX', '7');
+            marker.setAttribute('refY', '5');
+            marker.setAttribute('markerWidth', '5');
+            marker.setAttribute('markerHeight', '5');
+            marker.setAttribute('orient', 'auto-start-reverse');
+            
+            const markerPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            markerPath.setAttribute('d', 'M 0 1 L 10 5 L 0 9 z');
+            markerPath.setAttribute('fill', '#8C7B60');
+            
+            marker.appendChild(markerPath);
+            defs.appendChild(marker);
+            svg.appendChild(defs);
+
+            connections.forEach((conn) => {
+                const elFrom = document.getElementById(conn.from);
+                const elTo = document.getElementById(conn.to);
+                
+                if (!elFrom || !elTo) return;
+                
+                // Track card filter states to determine line opacity
+                const fromDimmed = elFrom.classList.contains('node-dimmed');
+                const toDimmed = elTo.classList.contains('node-dimmed');
+                const opacity = (fromDimmed || toDimmed) ? 0.08 : 0.65;
+
+                // Absolute positions relative to board dimensions
+                const rFrom = {
+                    left: elFrom.offsetLeft,
+                    top: elFrom.offsetTop,
+                    width: elFrom.offsetWidth,
+                    height: elFrom.offsetHeight
+                };
+                
+                const rTo = {
+                    left: elTo.offsetLeft,
+                    top: elTo.offsetTop,
+                    width: elTo.offsetWidth,
+                    height: elTo.offsetHeight
+                };
+
+                // Center positions
+                const x1 = rFrom.left + rFrom.width / 2;
+                const y1 = rFrom.top + rFrom.height / 2;
+                
+                const x2 = rTo.left + rTo.width / 2;
+                const y2 = rTo.top + rTo.height / 2;
+
+                const angle = Math.atan2(y2 - y1, x2 - x1);
+                
+                // Adjust lines to start/end on card edges
+                const fromOffsetX = Math.cos(angle) * (rFrom.width / 2);
+                const fromOffsetY = Math.sin(angle) * (rFrom.height / 2);
+                const toOffsetX = Math.cos(angle) * (rTo.width / 2);
+                const toOffsetY = Math.sin(angle) * (rTo.height / 2);
+
+                const startX = x1 + fromOffsetX;
+                const startY = y1 + fromOffsetY;
+                const endX = x2 - toOffsetX;
+                const endY = y2 - toOffsetY;
+
+                // Bezier curve control points
+                const controlX = (startX + endX) / 2 + (y2 - y1) * 0.08;
+                const controlY = (startY + endY) / 2 - (x2 - x1) * 0.08;
+                
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', `M ${startX} ${startY} Q ${controlX} ${controlY} ${endX} ${endY}`);
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', conn.color);
+                path.setAttribute('stroke-width', conn.type === 'dashed' ? '1.5' : '2.5');
+                
+                if (conn.type === 'dashed') {
+                    path.setAttribute('stroke-dasharray', '6,6');
+                }
+                
+                path.setAttribute('marker-end', 'url(#arrow)');
+                path.setAttribute('style', `transition: all 0.3s ease; opacity: ${opacity}`);
+                svg.appendChild(path);
+
+                // Curve label placement
+                const labelX = (startX + endX) / 2 + (y2 - y1) * 0.04;
+                const labelY = (startY + endY) / 2 - (x2 - x1) * 0.04 - 5;
+                
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', labelX);
+                text.setAttribute('y', labelY);
+                text.setAttribute('font-family', 'Courier Prime, monospace');
+                text.setAttribute('font-size', '9.5px');
+                text.setAttribute('font-weight', 'bold');
+                text.setAttribute('fill', conn.color);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('style', `transition: all 0.3s ease; opacity: ${opacity + 0.2}`);
+                text.textContent = conn.label;
+                svg.appendChild(text);
+            });
+        }
+
+        // Subject Area Filtering System
+        function filterDiscipline(discipline) {
+            const cards = document.querySelectorAll('.interactive-card');
+            const buttons = {
+                all: document.getElementById('btn-all'),
+                history: document.getElementById('btn-history'),
+                english: document.getElementById('btn-english'),
+                ethics: document.getElementById('btn-ethics'),
+                art: document.getElementById('btn-art')
+            };
+
+            // Reset buttons to default styles
+            Object.keys(buttons).forEach(key => {
+                buttons[key].className = "px-2.5 py-1 rounded border border-parchment-border/30 bg-parchment text-amber-950 hover:bg-parchment-dark transition duration-150 text-xs font-medium";
+            });
+
+            // Set active button style
+            if (discipline === 'all') {
+                buttons.all.className = "px-2.5 py-1 rounded bg-amber-900 text-white font-medium transition duration-150 shadow-sm text-xs";
+            } else {
+                let activeColor = "bg-amber-900 border-amber-900 text-white";
+                if (discipline === 'history') activeColor = "bg-history-border text-white border-history-border";
+                if (discipline === 'english') activeColor = "bg-english-border text-white border-english-border font-serif";
+                if (discipline === 'ethics') activeColor = "bg-ethics-border text-white border-ethics-border";
+                if (discipline === 'art') activeColor = "bg-product-border text-white border-product-border";
+                
+                buttons[discipline].className = `px-2.5 py-1 rounded border font-semibold text-xs shadow-sm ${activeColor}`;
+            }
+
+            // Apply opacity filters to cards
+            cards.forEach(card => {
+                const cardDiscipline = card.getAttribute('data-discipline');
+                
+                if (discipline === 'all') {
+                    card.classList.remove('node-dimmed', 'node-active');
+                } else if (cardDiscipline === discipline) {
+                    card.classList.remove('node-dimmed');
+                    card.classList.add('node-active');
+                } else {
+                    card.classList.remove('node-active');
+                    card.classList.add('node-dimmed');
+                }
+            });
+
+            // Redraw paths with adjusted transparency
+            drawConnections();
+        }
+
+        // Toggle View: Infinite Interactive Canvas vs Linear Print Document
+        function toggleView(view) {
+            const mapContainer = document.getElementById('map-view-container');
+            const outlineContainer = document.getElementById('outline-view-container');
+            const btnMap = document.getElementById('btn-map-view');
+            const btnOutline = document.getElementById('btn-outline-view');
+
+            if (view === 'map') {
+                mapContainer.classList.remove('hidden');
+                outlineContainer.classList.add('hidden');
+                btnMap.className = "px-3.5 py-1.5 rounded text-xs bg-amber-950 text-white border border-amber-950 font-mono flex items-center gap-1.5 shadow-sm transition hover:bg-amber-900";
+                btnOutline.className = "px-3.5 py-1.5 rounded text-xs bg-white text-amber-950 border border-parchment-border/40 font-mono flex items-center gap-1.5 shadow-sm hover:bg-parchment-light transition";
+                setTimeout(() => {
+                    fitBoard();
+                }, 100);
+            } else {
+                mapContainer.classList.add('hidden');
+                outlineContainer.classList.remove('hidden');
+                btnMap.className = "px-3.5 py-1.5 rounded text-xs bg-white text-amber-950 border border-parchment-border/40 font-mono flex items-center gap-1.5 shadow-sm hover:bg-parchment-light transition";
+                btnOutline.className = "px-3.5 py-1.5 rounded text-xs bg-amber-950 text-white border border-amber-950 font-mono flex items-center gap-1.5 shadow-sm transition hover:bg-amber-900";
+            }
+        }
+
+        // Initialize board configuration on window load
+        window.addEventListener('load', () => {
+            fitBoard();
+            window.addEventListener('resize', drawConnections);
+        });
+    </script>
+</body>
+</html>
